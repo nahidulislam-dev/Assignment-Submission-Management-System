@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #faf7f0;
+  --color-paper-line: #e4ddc9;
+  --color-ink: #1b2540;
+  --color-ink-soft: #4a5270;
+  --color-brass: #b8863f;
+  --color-brass-dark: #8f6829;
+  --color-brass-soft: #f1e3c8;
+  --color-good: #2f6d4f;
+  --color-good-soft: #e2efe6;
+  --color-warn: #a3491f;
+  --color-warn-soft: #f6e6dc;
+
+  --font-display: var(--font-source-serif);
+  --font-body: var(--font-inter);
+  --font-data: var(--font-mono);
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-line: var(--color-paper-line);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-brass: var(--color-brass);
+  --color-brass-dark: var(--color-brass-dark);
+  --color-brass-soft: var(--color-brass-soft);
+  --color-good: var(--color-good);
+  --color-good-soft: var(--color-good-soft);
+  --color-warn: var(--color-warn);
+  --color-warn-soft: var(--color-warn-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-data: var(--font-data);
+}
+
+* {
+  border-color: var(--color-paper-line);
+}
+
+html {
+  background: var(--color-paper);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+/* Ledger rule — a single hairline used to separate rows, like a ruled page. */
+.ledger-rule {
+  border-bottom: 1px solid var(--color-paper-line);
+}
+
+/* Signature element: a rotated ink-stamp badge for assignment/submission status. */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  transform: rotate(-2deg);
+  white-space: nowrap;
+}
+
+.stamp-draft { color: var(--color-ink-soft); }
+.stamp-published { color: var(--color-good); }
+.stamp-late { color: var(--color-warn); }
+.stamp-graded { color: var(--color-brass-dark); }
+.stamp-review { color: var(--color-ink-soft); }
+
+::selection {
+  background: var(--color-brass-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
